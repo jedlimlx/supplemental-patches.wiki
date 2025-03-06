@@ -1,15 +1,15 @@
-Supplemental Patches enables users to create custom shaders for modded blocks, entities, items, particles, etc,
-through a resource-pack.
+Supplemental Patches enables users to create custom shaders for modded blocks, entities, items, particles, etc, through a resource-pack.
 
 ## Pre-requisites
+
 To build a resource-pack that Supplemental Patches can use, you will need
 - A suitable text editor for modifying shader code.
-- An instance of Minecraft with (Iris / Oculus)[irisshaders.dev], (Complementary Shaders)[complementary.dev] and (Euphoria Patches)[http://euphoriapatches.com/]. Note that Supplementary Patches DOES NOT work with Optifine.
+- An instance of Minecraft with [Iris / Oculus](https://www.irisshaders.dev/), [Complementary Shaders](https://www.complementary.dev/) and [Euphoria Patches](http://euphoriapatches.com/). Note that Supplemental Patches **DOES NOT** work with Optifine.
 - A basic understanding of the syntax of OpenGL Shading Language (GLSL), which for the most part, is largely similar to C.
 
 ## Getting Started
 
-You will need to create a resource-pack to . An example of the directory structure of the resource-pack, taken from the default Supplemental Patches resource pack. All files should be located under "euphoria/".
+You will need to create a resource-pack to add new shaders. An example of the directory structure is below, taken from the default Supplemental Patches resource pack. All files should be located under "euphoria/".
 
 ```
 .
@@ -105,12 +105,23 @@ You will need to create a resource-pack to . An example of the directory structu
 
 Each of the different features of Supplemental Patches (separated into the different folders shown above) are detailed below:
 
-- Specific Materials
-- Block Shaders (Opaque)
-- Block Shaders (Translucent)
-- Block Entity Shaders
-- Entity Shaders
-- Item Shaders
+- *\*.properties.json*
+- Material Shaders
+	- Basic Materials
+		- Blocks (Opaque)
+		- Blocks (Translucent)
+		- Block Entities
+		- Items
+		- Entities
+	- Deferred Materials
+	- Particle Shaders
+	- Waving Objects
+- Advanced Coloured Lighting (ACL)
+	- Colors
+	- Tints
+- Atmospherics
+	- Fog
+- Shader Mixins
 
 
 
