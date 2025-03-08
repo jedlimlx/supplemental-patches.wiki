@@ -7,65 +7,66 @@ To create a shader for an opaque block, you will need to create
 The shader code will be injected into `/shaders/lib/materials/materialHandling/terrainMaterials.glsl`. 
 
 The shader code is evaluated at every vertex of the block. In layman's terms, the code is evaluated at every point on the block.
+
 #### Inputs
 You have access to the following within the shader code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
 
-- `int mat` - The block id of the block being looked at, as assigned by Iris.
-- `float frameTimeCounter` - Tracks time passing within the game.
+`int mat` - The block id of the block being looked at, as assigned by Iris. <br>
+`float frameTimeCounter` - Tracks time passing within the game. <br>
 
-- `vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`.
-- `vec2 lmCoordM` - The lightmap at the currently evaluated part of the block . `x` is the blocklight, `y` is the skylight.
-- `vec3 playerPosition + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated.
+`vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`. <br>
+`vec2 lmCoordM` - The lightmap at the currently evaluated part of the block . `x` is the blocklight, `y` is the skylight. <br>
+`vec3 playerPosition + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated. <br>
 
-- `float NdotU` - The value of the dot product between the vector normal to the block surface and the vector pointing upwards.
-- `float normalM` - The vector normal to the block surface.
-- `float eastVec` - The vector pointing eastwards.
+`float NdotU` - The value of the dot product between the vector normal to the block surface and the vector pointing upwards. <br>
+`vec3 normalM` - The vector normal to the block surface. <br>
+`vec3 eastVec` - The vector pointing eastwards. <br>
 
-- `float skyLightCheck` - Ranges between 0 and 1 and checks for the presence of sky light.
+`float skyLightCheck` - Ranges between 0 and 1 and checks for the presence of sky light. <br>
 
 #### Outputs
 The following can be modified within the code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
 
-- `float materialMask = OSIEBCA * x` - `x` is an integer denoting the deferred material being applied on this block. See ... for more information.
-<br>
-- `float emission` - Handles emissivity of the block.
-- `float smoothnessG` - Handles strength of reflection by the sun and moon.
-- `float smoothnessD` - Handles strength of screenspace reflections.
-- `float highlightMult` - Controls strength of multiplier for highlights.
-<br>
-- `vec2 lmCoordM` - Used to modify the  lightmap values.
-- `vec3 color.rgb` - Can be used to modify the color of the block.
-<br>
-- `vec3 maRecolor` - After the color of the block has been modified by external lighting, performs `color.rgb += maRecolor`.
-<br>
-- `int subsurfaceMode` - Controls the type of subsurface scattering used. `1` is for leaves and general foliage, `2` is for lily pads and `3` is for vines as well as snow & ice (if the option is enabled).
-<br>
-- `boolean noSmoothLighting` - Controls whether or not smooth lighting is applied.
-- `boolean noDirectionalShading` - Controls whether or not directional shading is applied.
-<br>
-- `float overlayNoiseIntensity`
-- `float overlayNoiseEmission`
-<br>
-- `float sandNoiseIntensity`
-- `float mossNoiseIntensity` 
-<br>
-- `float noiseFactor`
-<br>
+`float materialMask = OSIEBCA * x` - `x` is an integer denoting the deferred material being applied on this block. See ... for more information. <br>
+
+`float emission` - Handles emissivity of the block. <br>
+`float smoothnessG` - Handles strength of reflection by the sun and moon. <br>
+`float smoothnessD` - Handles strength of screenspace reflections. <br>
+`float highlightMult` - Controls strength of multiplier for highlights. <br>
+
+`vec2 lmCoordM` - Used to modify the  lightmap values. <br>
+`vec3 color.rgb` - Can be used to modify the color of the block. <br>
+
+`vec3 maRecolor` - After the color of the block has been modified by external lighting, performs `color.rgb += maRecolor`. <br>
+
+`int subsurfaceMode` - Controls the type of subsurface scattering used. `1` is for leaves and general foliage, `2` is for lily pads and `3` is for vines as well as snow & ice (if the option is enabled). <br>
+
+`boolean noSmoothLighting` - Controls whether or not smooth lighting is applied. <br>
+`boolean noDirectionalShading` - Controls whether or not directional shading is applied. <br>
+
+`float overlayNoiseIntensity` <br>
+`float overlayNoiseEmission` <br>
+
+`float sandNoiseIntensity` <br>
+`float mossNoiseIntensity` <br>
+
+`float noiseFactor` <br>
 
 ## JSON Format
 
-The following are the parameters specified in the JSON. **Bolded** parameters are required.
+The following are the parameters specified in the JSON. **Bolded** and *italicized* parameters are required.
 
-- **`name`** - The name of the type of block handled by the shader.
-- **`glsl`** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder.
-- `mat0`,`mat1`,`mat2`,`mat3` - Complementary Shaders divides the space of block IDs into units of 4 block IDs. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % 4 == ?`. Blocks within `mat1` and `mat3` are taken as not being whole blocks for the purposes of Advanced Coloured Lighting (ACL).
-<br>
-- `color` - The color of the block for use in ACL. Can be either a list of length 4 or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See ... for more information.
-- `conditions` - The conditions for the block to be assigned the ACL color specified above.
-- `held_lighting` - Either `true` or `false`. Controls if the block should light up surroundings when held by the player.
-<br>
-- `waving` - Specifies the type of waving motion that should be applied to the block. See ... for more details.
-- `needs_voxelization` - Specifies if voxelization is needed. Voxelization, when ACL is enabled, allows blocks to identify what blocks surround them.
+***`name`*** - The name of the type of block handled by the shader. <br>
+***`glsl`*** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder. <br>
+
+`mat0`,`mat1`,`mat2`,`mat3` - Complementary Shaders divides the space of block IDs into units of 4 block IDs. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % 4 == ?`. Blocks within `mat1` and `mat3` are taken as not being whole blocks for the purposes of Advanced Coloured Lighting (ACL). <br>
+
+`color` - The color of the block for use in ACL. Can be either a list of length 4 or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See ... for more information. <br>
+`conditions` - The conditions for the block to be assigned the ACL color specified above. <br>
+`held_lighting` - Either `true` or `false`. Controls if the block should light up surroundings when held by the player. <br>
+
+`waving` - Specifies the type of waving motion that should be applied to the block. See ... for more details. <br>
+`needs_voxelization` - Specifies if voxelization is needed. Voxelization, when ACL is enabled, allows blocks to identify what blocks surround them. <br>
 
 ## Examples
 #### Lead Ore (Oreganized)
@@ -87,11 +88,11 @@ if (abs(color.b - color.r) > 0.04) {  // Raw Lead Part
         emission *= GLOWING_ORE_MULT;  
     #endif  
 } else {  // Stone Part
-	if (mat % 4 == 0) {
-	    #include "/lib/materials/specificMaterials/terrain/stone.glsl"
-	} else {
-	    #include "/lib/materials/specificMaterials/terrain/deepslate.glsl"
-	}
+    if (mat % 4 == 0) {
+        #include "/lib/materials/specificMaterials/terrain/stone.glsl"
+    } else {
+        #include "/lib/materials/specificMaterials/terrain/deepslate.glsl"
+    }
 }
 ```
 
@@ -164,7 +165,7 @@ To do this, first we obtain the position within the block we are looking at usin
 
 Then, we can get `r`, the distance to the centre defined above. We then start with a base emission value of `smoothnessG - 0.5 * pow3(color.g)`, which gives a nice smooth curve shown below. This makes the brighter parts of the coral crystal more emissive.
 
-![[graph.svg]]
+[[assets/graph.svg]]
 
 Then, `emission` is multiplied by `pow2(max0(1.0 - r * 1.3) * color.r) * 35.0`. `max0(1.0 - r * 1.3)` makes `emission` decrease as `r` increases, lower-bounded by 0. Multiplication by `color.r` makes the brighter parts of the coral more emissive as since the coral is turquoise, only very bright areas will have a large component of red. Finally, the whole thing is squared and multiplied by 35.
 
