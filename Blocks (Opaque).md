@@ -1,0 +1,192 @@
+To create a shader for an opaque block, you will need to create 
+- a `.glsl` file to store shader code and 
+- a `.json` file to denote which blocks to apply the shader
+
+## GLSL Format
+
+The shader code will be injected into `/shaders/lib/materials/materialHandling/terrainMaterials.glsl`. 
+
+The shader code is evaluated at every vertex of the block. In layman's terms, the code is evaluated at every point on the block.
+#### Inputs
+You have access to the following within the shader code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
+
+- `int mat` - The block id of the block being looked at, as assigned by Iris.
+- `float frameTimeCounter` - Tracks time passing within the game.
+
+- `vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`.
+- `vec2 lmCoordM` - The lightmap at the currently evaluated part of the block . `x` is the blocklight, `y` is the skylight.
+- `vec3 playerPosition + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated.
+
+- `float NdotU` - The value of the dot product between the vector normal to the block surface and the vector pointing upwards.
+- `float normalM` - The vector normal to the block surface.
+- `float eastVec` - The vector pointing eastwards.
+
+- `float skyLightCheck` - Ranges between 0 and 1 and checks for the presence of sky light.
+
+#### Outputs
+The following can be modified within the code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
+
+- `float materialMask = OSIEBCA * x` - `x` is an integer denoting the deferred material being applied on this block. See ... for more information.
+<br>
+- `float emission` - Handles emissivity of the block.
+- `float smoothnessG` - Handles strength of reflection by the sun and moon.
+- `float smoothnessD` - Handles strength of screenspace reflections.
+- `float highlightMult` - Controls strength of multiplier for highlights.
+<br>
+- `vec2 lmCoordM` - Used to modify the  lightmap values.
+- `vec3 color.rgb` - Can be used to modify the color of the block.
+<br>
+- `vec3 maRecolor` - After the color of the block has been modified by external lighting, performs `color.rgb += maRecolor`.
+<br>
+- `int subsurfaceMode` - Controls the type of subsurface scattering used. `1` is for leaves and general foliage, `2` is for lily pads and `3` is for vines as well as snow & ice (if the option is enabled).
+<br>
+- `boolean noSmoothLighting` - Controls whether or not smooth lighting is applied.
+- `boolean noDirectionalShading` - Controls whether or not directional shading is applied.
+<br>
+- `float overlayNoiseIntensity`
+- `float overlayNoiseEmission`
+<br>
+- `float sandNoiseIntensity`
+- `float mossNoiseIntensity` 
+<br>
+- `float noiseFactor`
+<br>
+
+## JSON Format
+
+The following are the parameters specified in the JSON. **Bolded** parameters are required.
+
+- **`name`** - The name of the type of block handled by the shader.
+- **`glsl`** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder.
+- `mat0`,`mat1`,`mat2`,`mat3` - Complementary Shaders divides the space of block IDs into units of 4 block IDs. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % 4 == ?`. Blocks within `mat1` and `mat3` are taken as not being whole blocks for the purposes of Advanced Coloured Lighting (ACL).
+<br>
+- `color` - The color of the block for use in ACL. Can be either a list of length 4 or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See ... for more information.
+- `conditions` - The conditions for the block to be assigned the ACL color specified above.
+- `held_lighting` - Either `true` or `false`. Controls if the block should light up surroundings when held by the player.
+<br>
+- `waving` - Specifies the type of waving motion that should be applied to the block. See ... for more details.
+- `needs_voxelization` - Specifies if voxelization is needed. Voxelization, when ACL is enabled, allows blocks to identify what blocks surround them.
+
+## Examples
+#### Lead Ore (Oreganized)
+
+```GLSL
+if (abs(color.b - color.r) > 0.04) {  // Raw Lead Part  
+    #include "/lib/materials/specificMaterials/terrain/rawLeadBlock.glsl"  
+  
+    #ifdef GLOWING_ORE_LEAD  
+        emission = 3.0 * sqrt2(max(color.r, color.b));  
+  
+        overlayNoiseIntensity = 0.6, overlayNoiseEmission = 0.5;  
+        #ifdef SITUATIONAL_ORES  
+            emission *= skyLightCheck;  
+            color.rgb = mix(color.rgb, color.rgb * pow(color.rgb, vec3(0.5 * min1(GLOWING_ORE_MULT))), skyLightCheck);  
+        #else  
+            color.rgb *= pow(color.rgb, vec3(0.5 * min1(GLOWING_ORE_MULT)));  
+        #endif  
+        emission *= GLOWING_ORE_MULT;  
+    #endif  
+} else {  // Stone Part
+	if (mat % 4 == 0) {
+	    #include "/lib/materials/specificMaterials/terrain/stone.glsl"
+	} else {
+	    #include "/lib/materials/specificMaterials/terrain/deepslate.glsl"
+	}
+}
+```
+
+We begin by identifying which parts of the block are lead and which parts are stone. This is done using `abs(color.b - color.r)` which checks for the absolute difference between amounts of red and blue. For stone, this difference should be small, hence we check if the difference is larger than `0.04`. This allows us to apply the material shaders for stone / raw lead appropriately.
+
+Furthermore, using `mat % 4`, we can check if the ore is normal ore or a deepslate ore and hence, apply the correct material shader.
+
+Next, using compiler directives, we check if the option for glowing lead ore is enabled. If it is, we set the `emission` to be `3.0 * sqrt(max(color.r, color.b))`, since the lead ore contains both deep blue as well as orange bits.
+
+Then, we check for the `SITUATIONAL_ORES` option. In essence, if enabled, this prevents ores from glowing when under skylight (i.e. when not in a cave). `skyLightCheck` is used for this.
+
+Afterwards, we multiply `color.rgb` by `pow(color.rgb, vec3(0.5 * min1(GLOWING_ORE_MULT)))`. This is commonly done to offset the change in color of the ore due to emissivity.
+
+Finally, we multiply the emission by `GLOWING_ORE_MULT` which is a setting that allows us to control the emissivity of all the ores.
+
+```json
+{  
+  "name": "lead_ore",  
+  "glsl": "lead_ore.glsl",  
+  "mat0": [  
+    "oreganized:lead_ore",  
+    "oreganized:deepslate_lead_ore"  
+  ],  
+  "color": "supplemental_patches:oreganized/lead_ore",  
+  "conditions": [  
+    "GLOWING_ORE_LEAD",  
+    "DO_IPBR_LIGHTS"  
+  ]  
+}
+```
+
+#### Prismarine Coral Crystal (Upgrade Aquatic)
+
+```glsl
+smoothnessG = pow2(color.g) * 0.8;  
+highlightMult = 1.5;  
+smoothnessD = smoothnessG;  
+  
+#ifdef COATED_TEXTURES  
+    noiseFactor = 0.66;  
+#endif  
+  
+if (mat % 4 < 2) {  
+    noSmoothLighting = true;  
+  
+    #ifdef GBUFFERS_TERRAIN  
+        vec3 worldPos = playerPos.xyz + cameraPosition.xyz;  
+        vec3 blockPos;  
+        if (mat % 4 == 0) {  
+            blockPos = abs(fract(worldPos) - vec3(0.5));  
+        } else {  
+            blockPos = abs(fract(worldPos) - vec3(0.5, 0.2, 0.5));  
+        }  
+  
+        float r = length(blockPos);  
+        emission = smoothnessG - 0.5 * pow3(color.g);  
+        emission *= pow2(max0(1.0 - r * 1.3) * color.r) * 35.0;  
+        color.r *= 1.0 - emission * 0.05;  
+  
+        overlayNoiseIntensity = 0.5;  
+    #endif  
+}
+```
+
+First, we begin by defining the reflectivity of the block (`smoothnessG`, `smoothnessD`) and `highlightMult`. In addition, we define the `noiseFactor` as well. These are defined to the same as the prismarine block.
+
+Next, we check if `mat % 4 < 2` since `mat2` refers to the prismarine coral block. We then disable smooth lighting, which is typically done on blocks with odd shapes. If this shader is being evaluated within `GBUFFERS_TERRAIN` shader program (see [this]([gbuffers | Iris Docs](https://shaders.properties/current/reference/programs/gbuffers/)) for more details), we make the crystal emissive.
+
+To do this, first we obtain the position within the block we are looking at using `playerPos.xyz + cameraPosition.xyz`. We are going to make the parts of the block that are closer to the centre more emissive. The centre is defined as `vec3(0.5, 0.5, 0.5)` for most of the coral crystals and `vec3(0.5, 0.2, 0.5)` for the coral fan (since it is close to the ground.)
+
+Then, we can get `r`, the distance to the centre defined above. We then start with a base emission value of `smoothnessG - 0.5 * pow3(color.g)`, which gives a nice smooth curve shown below. This makes the brighter parts of the coral crystal more emissive.
+
+![[graph.svg]]
+
+Then, `emission` is multiplied by `pow2(max0(1.0 - r * 1.3) * color.r) * 35.0`. `max0(1.0 - r * 1.3)` makes `emission` decrease as `r` increases, lower-bounded by 0. Multiplication by `color.r` makes the brighter parts of the coral more emissive as since the coral is turquoise, only very bright areas will have a large component of red. Finally, the whole thing is squared and multiplied by 35.
+
+Finally, `color.r` is multiplied by `1.0 - emission * 0.05`. This decreases the contrast by slightly decreasing the amount of red in areas with high emissivity.
+
+```json
+{  
+  "name": "prismarine_coral",  
+  "glsl": "prismarine_coral.glsl",  
+  "mat0": [  
+    "upgrade_aquatic:prismarine_coral",  
+    "upgrade_aquatic:prismarine_coral_wall_fan",  
+    "upgrade_aquatic:prismarine_coral_shower"  
+  ],  
+  "mat1": [  
+    "upgrade_aquatic:prismarine_coral_fan"  
+  ],  
+  "mat2": [  
+    "upgrade_aquatic:prismarine_coral_block"  
+  ],  
+  "color": "supplemental_patches:upgrade_aquatic/prismarine"  
+}
+```
+#### Paper Lantern (Twigs)
+
