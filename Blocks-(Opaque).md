@@ -174,7 +174,7 @@ To do this, first we obtain the position within the block we are looking at usin
 
 Then, we can get `r`, the distance to the centre defined above. We then start with a base emission value of `smoothnessG - 0.5 * pow3(color.g)`, which gives a nice smooth curve shown below. This makes the brighter parts of the coral crystal more emissive.
 
-[[prismarine_coral_emission.svg]]
+[[assets/prismarine_coral_emission.svg]]
 
 Then, `emission` is multiplied by `pow2(max0(1.0 - r * 1.3) * color.r) * 35.0`. `max0(1.0 - r * 1.3)` makes `emission` decrease as `r` increases, lower-bounded by 0. Multiplication by `color.r` makes the brighter parts of the coral more emissive as since the coral is turquoise, only very bright areas will have a large component of red. Finally, the whole thing is squared and multiplied by 35.
 
