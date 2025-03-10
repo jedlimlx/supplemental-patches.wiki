@@ -17,12 +17,15 @@ You have access to the following within the shader code. The data type is indica
 `vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`. <br>
 `vec2 lmCoordM` - The lightmap at the currently evaluated part of the block . `x` is the blocklight, `y` is the skylight. <br>
 `vec3 playerPosition + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated. <br>
+`vec2 signMidCoordPos` - Provides the displacement from the centre of the texture being used on that surface of the block. <br>
 
 `float NdotU` - The value of the dot product between the vector normal to the block surface and the vector pointing upwards. <br>
 `vec3 normalM` - The vector normal to the block surface. <br>
 `vec3 eastVec` - The vector pointing eastwards. <br>
 
 `float skyLightCheck` - Ranges between 0 and 1 and checks for the presence of sky light. <br>
+
+`sampler2D noisetex` - Used as a source of randomness. Can be read using `texture2D(noisetex, coord)` where `coord` is a `vec2`. The `g` component varies slowly while `r` and `b` components vary quickly.
 
 #### Outputs
 The following can be modified within the code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
@@ -32,7 +35,7 @@ The following can be modified within the code. The data type is indicated in fro
 `float emission` - Handles emissivity of the block. <br>
 `float smoothnessG` - Handles strength of reflection by the sun and moon. <br>
 `float smoothnessD` - Handles strength of screenspace reflections. <br>
-`float highlightMult` - Controls strength of multiplier for highlights. <br>
+`float highlightMult` - Controls strength of the multiplier for highlights. <br>
 
 `vec2 lmCoordM` - Used to modify the  lightmap values. <br>
 `vec3 color.rgb` - Can be used to modify the color of the block. <br>
@@ -70,6 +73,8 @@ The following are the parameters specified in the JSON. **Bolded** and *italiciz
 
 ## Examples
 #### Lead Ore (Oreganized)
+
+![[lead_ore.png]]
 
 ```GLSL
 if (abs(color.b - color.r) > 0.04) {  // Raw Lead Part  
@@ -114,8 +119,10 @@ Finally, we multiply the emission by `GLOWING_ORE_MULT` which is a setting that 
   "glsl": "lead_ore.glsl",  
   "mat0": [  
     "oreganized:lead_ore",  
-    "oreganized:deepslate_lead_ore"  
   ],  
+  "mat2": [
+    "oreganized:deepslate_lead_ore"
+  ],
   "color": "supplemental_patches:oreganized/lead_ore",  
   "conditions": [  
     "GLOWING_ORE_LEAD",  
@@ -125,6 +132,8 @@ Finally, we multiply the emission by `GLOWING_ORE_MULT` which is a setting that 
 ```
 
 #### Prismarine Coral Crystal (Upgrade Aquatic)
+
+![[prismarine_coral_crystals.png]]
 
 ```glsl
 smoothnessG = pow2(color.g) * 0.8;  
@@ -165,7 +174,7 @@ To do this, first we obtain the position within the block we are looking at usin
 
 Then, we can get `r`, the distance to the centre defined above. We then start with a base emission value of `smoothnessG - 0.5 * pow3(color.g)`, which gives a nice smooth curve shown below. This makes the brighter parts of the coral crystal more emissive.
 
-[[assets/graph.svg]]
+[[prismarine_coral_emission.svg]]
 
 Then, `emission` is multiplied by `pow2(max0(1.0 - r * 1.3) * color.r) * 35.0`. `max0(1.0 - r * 1.3)` makes `emission` decrease as `r` increases, lower-bounded by 0. Multiplication by `color.r` makes the brighter parts of the coral more emissive as since the coral is turquoise, only very bright areas will have a large component of red. Finally, the whole thing is squared and multiplied by 35.
 
@@ -191,3 +200,71 @@ Finally, `color.r` is multiplied by `1.0 - emission * 0.05`. This decreases the 
 ```
 #### Paper Lantern (Twigs)
 
+![[twigs_paper_lantern.png]]
+
+```glsl
+if (color.r / color.b > 1.9) {  
+    #include "/lib/materials/specificMaterials/planks/oakPlanks.glsl"  
+    lmCoordM.x *= 0.88;  
+} else {  
+    vec2 bpos = floor(playerPos.xz + cameraPosition.xz + 0.5)  
+    + floor(playerPos.y + cameraPosition.y + 0.5);  
+    vec2 flickerNoise = texture2D(noisetex, vec2(frameTimeCounter * 0.015 + bpos.r * 0.1)).rb;  
+  
+    noSmoothLighting = true;  
+    lmCoordM.x = 0.77;  
+  
+    emission = 0.4 * (color.r + color.b + color.g);  
+  
+    // motion of candle within lantern  
+    vec3 fractPos = fract(playerPos.xyz + cameraPosition.xyz) - 0.5;  
+    if (abs(NdotU) < 0.1 && max(abs(fractPos.x), abs(fractPos.z)) > 0.1)  
+        emission /= (1 + length(signMidCoordPos - 0.05 * sin(flickerNoise.gr * 5.0)));  
+  
+    // appearance of flickering  
+    emission *= (1.0 + min1(max(flickerNoise.r, flickerNoise.g) * 1.7)) * 0.5;  
+  
+    #ifdef SOUL_SAND_VALLEY_OVERHAUL_INTERNAL  
+        color.r *= mix(max(emission, 1) + 1, 1, inSoulValley);  
+        color.b *= mix(1, pow3(max(emission, 1)) + 1, inSoulValley);  
+        color.g *= max(emission, 1) + 1;  
+    #else  
+        color.r *= pow1_5(max(emission, 1)) + 1;  
+        color.g *= max(emission, 1) + 1;  
+    #endif  
+  
+    #ifdef DISTANT_LIGHT_BOKEH  
+        DoDistantLightBokehMaterial(color, vec4(1.0, 0.6, 0.2, 1.0), emission, 5.0, lViewPos);  
+    #endif  
+}
+```
+
+First, we check for the wooden part of the lantern on top. Its `lmCoordM.x` is reduced to make it seem like it isn't being illuminated by the lantern.
+
+Then, we compute `bpos` which is used to read from `noisetex`. It is dependent on the block's position to prevent lanterns placed close together to have the same random candle motion.
+
+After some minor tweaks, `emission` is set to `0.4 * (color.r + color.b + color.g)`, to account for the fact that the lanterns have patterns on them. This means colors other than white also need to be emissive.
+
+Then, by checking `abs(NdotU) < 0.1` and `max(abs(fractPos.x), abs(fractPos.z)) > 0.1`, we check that we are only looking at the side-walls of the lantern. We can then adjust the `emission` by dividing by `(1 + length(signMidCoordPos - 0.05 * sin(flickerNoise.gr * 5.0)))`. This function increases as we get further from the centre of the lantern due to the magnitude of `signMidCoordPos.` However, this "centre" is also shifted periodically and randomly by `0.05 * sin(flickerNoise.gr * 5.0)`. `0.05` controls the magnitude of this shift and `5.0` controls the rate at which it changes.
+
+Following this, we create the appearance of flickering by multiplying `emission` by `(1.0 + min1(max(flickerNoise.r, flickerNoise.g) * 1.7)) * 0.5`. This will cause `emission` to increase if `max(flickerNoise.r, flickerNoise.g) * 1.7` increases above 1.
+
+Finally, we shift the color of the lantern to blue and add distant light bokeh if the relevant options are enabled.
+
+```json
+{  
+  "name": "paper_lantern",  
+  "glsl": "paper_lantern.glsl",  
+  "mat0": [  
+    "twigs:paper_lantern",  
+    "twigs:allium_paper_lantern",  
+    "twigs:blue_orchid_paper_lantern",  
+    "twigs:crimson_roots_paper_lantern",  
+    "twigs:dandelion_paper_lantern",  
+    "twigs:torchflower_paper_lantern",
+    "quark:paper_lantern",  
+    "quark:paper_lantern_sakura"  
+  ],  
+  "color": "minecraft:lantern"  
+}
+```
