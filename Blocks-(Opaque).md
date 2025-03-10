@@ -74,7 +74,7 @@ The following are the parameters specified in the JSON. **Bolded** and *italiciz
 ## Examples
 #### Lead Ore (Oreganized)
 
-![[lead_ore.png]]
+[[lead_ore.png]]
 
 ```GLSL
 if (abs(color.b - color.r) > 0.04) {  // Raw Lead Part  
@@ -133,7 +133,7 @@ Finally, we multiply the emission by `GLOWING_ORE_MULT` which is a setting that 
 
 #### Prismarine Coral Crystal (Upgrade Aquatic)
 
-![[prismarine_coral_crystals.png]]
+[[prismarine_coral_crystals.png]]
 
 ```glsl
 smoothnessG = pow2(color.g) * 0.8;  
@@ -200,7 +200,7 @@ Finally, `color.r` is multiplied by `1.0 - emission * 0.05`. This decreases the 
 ```
 #### Paper Lantern (Twigs)
 
-![[twigs_paper_lantern.png]]
+[[twigs_paper_lantern.png]]
 
 ```glsl
 if (color.r / color.b > 1.9) {  
