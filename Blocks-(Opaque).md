@@ -16,7 +16,7 @@ You have access to the following within the shader code. The data type is indica
 
 `vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`. <br>
 `vec2 lmCoordM` - The lightmap at the currently evaluated part of the block . `x` is the blocklight, `y` is the skylight. <br>
-`vec3 playerPosition + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated. <br>
+`vec3 playerPos + cameraPosition` - The sum provides the world-space coordinates of the part of the block currently being evaluated. <br>
 `vec2 signMidCoordPos` - Provides the displacement from the centre of the texture being used on that surface of the block. <br>
 
 `float NdotU` - The value of the dot product between the vector normal to the block surface and the vector pointing upwards. <br>
@@ -47,13 +47,13 @@ The following can be modified within the code. The data type is indicated in fro
 `boolean noSmoothLighting` - Controls whether or not smooth lighting is applied. <br>
 `boolean noDirectionalShading` - Controls whether or not directional shading is applied. <br>
 
-`float overlayNoiseIntensity` <br>
-`float overlayNoiseEmission` <br>
+`float overlayNoiseIntensity` - Controls the intensity of overlaid noise when the moss / sand noise option is enabled. <br>
+`float overlayNoiseEmission` - Controls the emissivity of overlaid noise when the moss / sand noise option is enabled. <br>
 
-`float sandNoiseIntensity` <br>
-`float mossNoiseIntensity` <br>
+`float sandNoiseIntensity` - Controls the amount of sand to coat the block with, if the relevant option is enabled. <br>
+`float mossNoiseIntensity` - Controls the amount of moss to coat the block with, if the relevant option is enabled.<br>
 
-`float noiseFactor` <br>
+`float noiseFactor` - Adjusts the amount of noise added when `COATED_TEXTURES` is enabled. <br>
 
 ## JSON Format
 
@@ -168,7 +168,7 @@ if (mat % 4 < 2) {
 
 First, we begin by defining the reflectivity of the block (`smoothnessG`, `smoothnessD`) and `highlightMult`. In addition, we define the `noiseFactor` as well. These are defined to the same as the prismarine block.
 
-Next, we check if `mat % 4 < 2` since `mat2` refers to the prismarine coral block. We then disable smooth lighting, which is typically done on blocks with odd shapes. If this shader is being evaluated within `GBUFFERS_TERRAIN` shader program (see [this]([gbuffers | Iris Docs](https://shaders.properties/current/reference/programs/gbuffers/)) for more details), we make the crystal emissive.
+Next, we check if `mat % 4 < 2` since `mat2` refers to the prismarine coral block. We then disable smooth lighting, which is typically done on blocks with odd shapes. If this shader is being evaluated within `GBUFFERS_TERRAIN` shader program (see [this](https://shaders.properties/current/reference/programs/gbuffers/) for more details), we make the crystal emissive.
 
 To do this, first we obtain the position within the block we are looking at using `playerPos.xyz + cameraPosition.xyz`. We are going to make the parts of the block that are closer to the centre more emissive. The centre is defined as `vec3(0.5, 0.5, 0.5)` for most of the coral crystals and `vec3(0.5, 0.2, 0.5)` for the coral fan (since it is close to the ground.)
 
