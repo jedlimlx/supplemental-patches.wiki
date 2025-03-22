@@ -4,6 +4,8 @@ To create a shader for deferred materials, you will need to create
 - a `.glsl` file to store shader code and 
 - a `.json` file to denote the name of the material
 
+These files should be placed under the `deferred` folder.
+
 ## GLSL Format
 
 The shader code will be injected into `/shaders/lib/materials/materialHandling/deferredMaterials.glsl`. 

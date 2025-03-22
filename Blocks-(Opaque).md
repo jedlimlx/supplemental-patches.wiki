@@ -2,6 +2,8 @@ To create a shader for an opaque block, you will need to create
 - a `.glsl` file to store shader code and 
 - a `.json` file to denote which blocks to apply the shader
 
+These files should be placed under the `terrain` folder.
+
 ## GLSL Format
 
 The shader code will be injected into `/shaders/lib/materials/materialHandling/terrainMaterials.glsl`. 

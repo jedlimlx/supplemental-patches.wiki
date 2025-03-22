@@ -2,6 +2,8 @@ To create a shader for an entity, you will need to create
 - a `.glsl` file to store shader code and 
 - a `.json` file to denote which blocks to apply the shader
 
+These files should be placed under the `entity` folder.
+
 ## GLSL Format
 
 The shader code will be injected into `/shaders/lib/materials/materialHandling/entityMaterials.glsl`. 
@@ -25,8 +27,8 @@ You have access to the following within the shader code. The data type is indica
 
 `float skyLightCheck` - Ranges between 0 and 1 and checks for the presence of sky light. <br>
 
-`sampler2D noisetex` - Used as a source of randomness. Can be read using `texture2D(noisetex, coord)` where `coord` is a `vec2`. The `g` component varies slowly while `r` and `b` components vary quickly.
-`sampler2D tex` - Used to read the entire texture file of the entity, together with `texelFetch`. The size of `tex` can be obtained by `textureSize(tex, 0)`.
+`sampler2D noisetex` - Used as a source of randomness. Can be read using `texture2D(noisetex, coord)` where `coord` is a `vec2`. The `g` component varies slowly while `r` and `b` components vary quickly. <br>
+`sampler2D tex` - Used to read the entire texture file of the entity, together with `texelFetch`. The size of `tex` can be obtained by `textureSize(tex, 0)`.<br>
 `vec2 texCoord` - Gives the coordinate of the part of the entity being read on the texture. Ranges between `0` and `1`.
 
 #### Outputs
