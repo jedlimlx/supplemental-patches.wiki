@@ -13,20 +13,20 @@ The shader code will be injected into `/shaders/lib/materials/materialHandling/d
 #### Inputs
 You have access to the following within the shader code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
 
-`float smoothnessD` - The reflectivity of the block for screenspace reflections, which was set previously.
+`float smoothnessD` - The reflectivity of the block for screenspace reflections, which was set previously. <br>
 `vec3 color.rgb` - The color of the block within the block texture, for the currently evaluated part of the block. Each RGB value ranges between `0` and `1`. 
 
 #### Outputs
 The following can be modified within the code. The data type is indicated in front. This is a non-exhaustive list and only touches on the most commonly used variables.
 
-`float intenseFresnel` - Controls the strength of the frensel effect. Typically set to `1.0`.
+`float intenseFresnel` - Controls the strength of the frensel effect. Typically set to `1.0`. <br>
 `vec3 reflectColor` - Tints reflections on blocks with this deferred material.
 
 ## JSON Format
 
 The following are the parameters specified in the JSON. **Bolded** and *italicized* parameters are required.
 
-***`name`*** - The name of the type of block handled by the shader.
+***`name`*** - The name of the type of block handled by the shader. <br>
 ***`glsl`*** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder. <br>
 
 ## Examples

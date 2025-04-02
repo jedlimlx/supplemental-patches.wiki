@@ -16,14 +16,14 @@ For example, if you want to have an option to change the color of light emitted,
 
 ```glsl
 #ifdef CHANGE_COLOR_OPTION
-	vec3 yourColor = <your color>
+    vec3 yourColor = <your color>
 #else
-	vec3 yourColor = <some other color>
+    vec3 yourColor = <some other color>
 #endif
 ```
 
 ```json
 {
-	"code": "vec4(yourColor, 0.0)"
+    "code": "vec4(yourColor, 0.0)"
 }
 ```
