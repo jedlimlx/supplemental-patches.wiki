@@ -1,9 +1,12 @@
 ## 0.2.0-beta
 
+[[assets/versions/0.2.0-beta.png]]
+
 **Fixes** 
 - Fixed crash on Fabric 1.21.4
 - Fixed shaders for sonar waves for Upgrade Aquatic
 - Fixed fade-out effect when Doom & Gloom's fog effect ends
+- Fixed rendering of Holler from Doom & Gloom
 - Fixed haunt uniforms for Trailier Tales
 - Fixed rendering of item shaders within Supplementaries pedestals, item shelves, etc.
 - Fixed issues with indentation when using shader mixins
@@ -26,4 +29,39 @@
 ---
 ## 0.1.0-beta
 
-- Initial Release
+[[assets/versions/0.1.0-beta.png]]
+
+**Fixes**
+- Fixed missing Thrasher tails from Upgrade Aquatic
+- Fixed fog effect from Doom & Gloom
+- Fixed sandstorm effect within Lost Caves from YUNG's Cave Biomes
+
+**Additions**
+- Added support for the following mods
+	- Quark  
+	- Supplementaries  
+	- Twigs  
+	- Dye Depot  
+	- Galosphere  
+	- Upgrade Aquatic  
+	- Caverns & Chasms  
+	- Savage & Ravage  
+	- Oreganized  
+	- Doom & Gloom  
+	- Wetland Whimsy  
+	- YUNG's Cave Biomes  
+	- Friends & Foes  
+	- Enderman Overhaul  
+	- Farmer's Delight  
+	- Pearfection  
+	- Trailier Tales
+- Added features to add custom shaders for
+	- Blocks & Block Entities
+	- Entities
+	- Items
+	- Particles
+	- Fog
+- Allow definition of custom ACL colors and tints
+- Allow creation of custom waving motion for blocks / block entities
+- Add ability to add custom uniforms and settings
+- Add shader mixins to directly modify Euphoria Patches code through a resource-pack
