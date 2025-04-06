@@ -14,8 +14,8 @@
 **Additions**
 - Added support for the following mods
 	- Endergetic Expansion
+	- Buzzier Bees
 	- Rodspawn
-	- Hominid
 	- Nears
 	- Gipples Galore
 	- Frostiful
