@@ -72,7 +72,8 @@ The following are the parameters specified in the JSON. **Bolded** and *italiciz
 ***`name`*** - The name of the type of block handled by the shader. <br>
 ***`glsl`*** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder. <br>
 
-`mat0`,`mat1`,`mat2`,`mat3` - Complementary Shaders divides the space of block IDs into units of 4 block IDs. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % 4 == ?`. Unlike for opaque blocks, blocks within `mat1` and `mat3` can be assigned a `color` or a `tint`. <br>
+`mat<n>` - Complementary Shaders divides the space of block IDs into blocks of `block_size` block IDs where `block_size` is a power of 2 and is at least 4. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % ... == ?`.
+`blockSize` - The number of block IDs this shader material will take up. Must be a power of 2 and greater than or equal to 4. If not specified, defaults to 4. <br>
 
 `color` - The color of the block for use in ACL. Can be either a list of length 4 or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See [this](Colors-&-Tints.md) for more information. <br>`tint` - The tint of the block for use in ACL. A block can only have a color or a tint, but not both. <br>
 
@@ -82,7 +83,7 @@ The following are the parameters specified in the JSON. **Bolded** and *italiciz
 ## Examples
 ### Poise Cluster
 
-![[assets/poise_cluster.png]]
+[[assets/poise_cluster.png]]
 
 ```glsl
 smoothnessG = 0.3 * color.r;  
@@ -113,7 +114,16 @@ mossNoiseIntensity = 0.2;
 [[assets/corundum_lamps.png]]
 
 ```glsl
-float factor = color.b; 
+float factor;  
+if (mat % 16 < 8) {  
+    factor = color.b;  
+} else if (mat % 8 < 4) {  
+    factor = 0.8 * color.g + 0.2 * color.r;  
+} else if (mat % 2 == 0) {  
+    factor = color.g;  
+} else {  
+    factor = (color.r + color.b + color.g) / 3;  
+}
 
 float dotColor = dot(color.rgb, color.rgb);  
 translucentMultCalculated = true;  
@@ -144,35 +154,75 @@ if (mat % 2) {
 
 ```json
 {  
-  "name": "corundum_block",  
-  "glsl": "corundum_block.glsl",  
+  "name": "crystal_lamps",  
+  "glsl": "crystal_lamps.glsl",  
   "mat0": [  
-    "quark:red_corundum",  
-    "quark:waxed_red_corundum",  
-    "quark:red_corundum_sheet"  
+    "quark:red_crystal_lamp:lit=true"  
   ],  
   "mat1": [  
-    "quark:orange_corundum",  
-    "quark:waxed_orange_corundum",  
-    "quark:orange_corundum_sheet"  
+    "quark:red_crystal_lamp:lit=false"  
   ],  
   "mat2": [  
-    "quark:yellow_corundum",  
-    "quark:waxed_yellow_corundum",  
-    "quark:yellow_corundum_sheet"  
+    "quark:orange_crystal_lamp:lit=true"  
   ],  
   "mat3": [  
-    "quark:green_corundum",  
-    "quark:waxed_green_corundum",  
-    "quark:green_corundum_sheet"  
+    "quark:orange_crystal_lamp:lit=false"  
+  ],  
+  "mat4": [  
+    "quark:yellow_crystal_lamp:lit=true"  
+  ],  
+  "mat5": [  
+    "quark:yellow_crystal_lamp:lit=false"  
+  ],  
+  "mat6": [  
+    "quark:green_crystal_lamp:lit=true"  
+  ],  
+  "mat7": [  
+    "quark:green_crystal_lamp:lit=false"  
+  ],  
+  "mat8": [  
+    "quark:blue_crystal_lamp:lit=true"  
+  ],  
+  "mat9": [  
+    "quark:blue_crystal_lamp:lit=false"  
+  ],  
+  "mat10": [  
+    "quark:indigo_crystal_lamp:lit=true"  
+  ],  
+  "mat11": [  
+    "quark:indigo_crystal_lamp:lit=false"  
+  ],  
+  "mat12": [  
+    "quark:violet_crystal_lamp:lit=true"  
+  ],  
+  "mat13": [  
+    "quark:violet_crystal_lamp:lit=false"  
+  ],  
+  "mat14": [  
+    "quark:black_crystal_lamp:lit=true"  
+  ],  
+  "mat15": [  
+    "quark:black_crystal_lamp:lit=false"  
   ],  
   "color": [  
-    "supplemental_patches:quark/corundum/red",  
-    "supplemental_patches:quark/corundum/orange",  
-    "supplemental_patches:quark/corundum/yellow",  
-    "supplemental_patches:quark/corundum/green"  
-  ],  
-  "held_lighting": true  
+    "supplemental_patches:quark/crystal_lamp/red",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/orange",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/yellow",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/green",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/blue",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/indigo",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/violet",  
+    null,    
+    "supplemental_patches:quark/crystal_lamp/black",  
+    null  
+    ],  
+  "block_size": 16  
 }
 ```
 

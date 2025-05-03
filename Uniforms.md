@@ -4,15 +4,16 @@ A overview of uniforms added by Iris can be found at https://shaders.properties/
 
 The list of uniforms added by Supplemental Patches can be found below. (note: for Fabric-specific mods, the uniforms will only load when on Fabric, until I figure out how to use Sinytra Connector)
 
-| Uniform                      | Type    | Description                                                                                                                                                                                     | Value Range | Requires           |
-| ---------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------ |
-| `yungSandstorm`              | `float` | Returns `0` if there is no sandstorm and `1` if there is.                                                                                                                                       | `0.0,1.0`   | YUNG's Cave Biomes |
-| `yungSandstormWindDirection` | `vec3`  | The wind direction of the sandstorm at the player's current position. <br><br>To be more specific, it is the updated velocity of a particle that started at rest at the position of the player. | `[0,∞)`     | YUNG's Cave Biomes |
-| `brainDamage`                | `float` | Amplifier of the brain damage effect in Oreganized                                                                                                                                              | `[0,9]`     | Oreganized         |
-| `doomAndGloomfog`            | `float` | Returns `0` if there is no Fog and `1` if there is.                                                                                                                                             | `0.0,1.0`   | Doom & Gloom       |
-| `haunt`                      | `float` | Strength of the haunt effect.                                                                                                                                                                   | `[0,1]`     | Trailier Tales     |
-| `hauntFactor`                | `float` | Strength of dimming from the haunt effect.                                                                                                                                                      | `[0,1]`     | Trailier Tales     |
-| `scorchfulSandstorm`         | `int`   | Returns the type of sandstorm that is experienced in the biome that the player is currently in.<br><br>`0` - No sandstorms<br>`1` - Regular sandstorms<br>`2` - Red sandstorms<br>              | `0,1,2`     | Scorchful          |
+| Uniform                      | Type    | Description                                                                                                                                                                                     | Value Range | Requires                 |
+| ---------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------ |
+| `yungSandstorm`              | `float` | Returns `0` if there is no sandstorm and `1` if there is.                                                                                                                                       | `0.0,1.0`   | YUNG's Cave Biomes       |
+| `yungSandstormWindDirection` | `vec3`  | The wind direction of the sandstorm at the player's current position. <br><br>To be more specific, it is the updated velocity of a particle that started at rest at the position of the player. | `[0,∞)`     | YUNG's Cave Biomes       |
+| `brainDamage`                | `float` | Amplifier of the brain damage effect in Oreganized                                                                                                                                              | `[0,9]`     | Oreganized               |
+| `doomAndGloomfog`            | `float` | Returns `0` if there is no Fog and `1` if there is.                                                                                                                                             | `0.0,1.0`   | Doom & Gloom             |
+| `haunt`                      | `float` | Strength of the haunt effect.                                                                                                                                                                   | `[0,1]`     | Trailier Tales           |
+| `hauntFactor`                | `float` | Strength of dimming from the haunt effect.                                                                                                                                                      | `[0,1]`     | Trailier Tales           |
+| `scorchfulSandstorm`         | `int`   | Returns the type of sandstorm that is experienced in the biome that the player is currently in.<br><br>`0` - No sandstorms<br>`1` - Regular sandstorms<br>`2` - Red sandstorms<br>              | `0,1,2`     | Scorchful                |
+| `betrayed`                   | `float` | Returns `0` if there is no ebtrayed efffect and `1` if there is.                                                                                                                                | `0.0,1.0`   | Jaden's Nether Expansion |
 
 ## Mod Detection
 
@@ -22,7 +23,7 @@ Supplemental Patches supports detection of whether a given mod is installed usin
 
 Supplemental Patches also supports biome detection from all mods. 
 
-However, as the full list of biomes is only avaliable once the world has been loaded, only biomes from the mods below are supported directly through Iris' [`biome`](https://shaders.properties/current/reference/uniforms/biome/) uniform and will not require a shader reload upon entering the world to function properly. To identify biomes from these mods, a constant in the format `BIOME_<UPPERCASE_BIOME_ID>` is added for each biome.
+However, as the full list of biomes is only available once the world has been loaded, only biomes from the mods below are supported directly through Iris' [`biome`](https://shaders.properties/current/reference/uniforms/biome/) uniform and will not require a shader reload upon entering the world to function properly. To identify biomes from these mods, a constant in the format `BIOME_<UPPERCASE_BIOME_ID>` is added for each biome.
 
 - Atmospheric
 - Autumnity
@@ -30,8 +31,10 @@ However, as the full list of biomes is only avaliable once the world has been lo
 - Environmental
 - Galosphere
 - Jaden's Nether Expansion
+- Soulful Nether
 - Neapolitan
 - Spawn
+- Soulful Nether
 - Wetland Whimsy
 - YUNG's Cave Biomes
 

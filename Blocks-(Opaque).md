@@ -64,9 +64,10 @@ The following are the parameters specified in the JSON. **Bolded** and *italiciz
 ***`name`*** - The name of the type of block handled by the shader. <br>
 ***`glsl`*** - The relative path to the `.glsl` file. Currently only searches for files within the same folder as the `.json` file. or within a sub-folder of that folder. <br>
 
-`mat0`,`mat1`,`mat2`,`mat3` - Complementary Shaders divides the space of block IDs into units of 4 block IDs. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % 4 == ?`. Blocks within `mat1` and `mat3` are taken as not being whole blocks for the purposes of Advanced Coloured Lighting (ACL). <br>
+`mat<n>` - Complementary Shaders divides the space of block IDs into blocks of `block_size` block IDs where `block_size` is a power of 2 and is at least 4. Each of these IDs are assigned to a list of blocks and within the `.glsl` code, this can be checked with `mat % ... == ?`. Blocks within `mat<n>`, where `n` is an odd number, are taken as not being whole blocks for the purposes of Advanced Coloured Lighting (ACL).
+`blockSize` - The number of block IDs this shader material will take up. Must be a power of 2 and greater than or equal to 4. If not specified, defaults to 4. <br>
 
-`color` - The color of the block for use in ACL. Can be either a list of length 4 or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See [this](Colors-&-Tints.md) for more information. <br>
+`color` - The color of the block for use in ACL. Can be either a list of length `block_size` or a single color. Colors are referenced through their resource locations. To indicate no color, use `null`. See [this](Colors-&-Tints.md) for more information. <br>
 `conditions` - The conditions for the block to be assigned the ACL color specified above. <br>
 `held_lighting` - Either `true` or `false`. Controls if the block should light up surroundings when held by the player. <br>
 
