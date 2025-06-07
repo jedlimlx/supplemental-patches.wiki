@@ -21,6 +21,9 @@
 **Changes**
 - Updated to *Complementary Shaders 5.5.1 + Euphoria Patches 1.6.4*
 - Built-in shaders have been moved to a built-in resourcepack that can be disabled (Fabric-only)
+- Improvements to shaders for
+	- Lumisene (Supplementaries)
+	- Poise Cluster (Endergetic Expansion)
 
 ## 0.3.0-beta
 
