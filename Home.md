@@ -9,7 +9,7 @@ To build a resource-pack that Supplemental Patches can use, you will need
 
 ## Getting Started
 
-You will need to create a resource-pack to add new shaders. An example of the directory structure is below, taken from the default Supplemental Patches resource pack. All files should be located under "euphoria/".
+You will need to create a resource-pack to add new shaders. An example of the directory structure is below, taken from the default Supplemental Patches resource pack. All files should be located under `myresourcepack/euphoria/`.
 
 ```
 .
@@ -108,19 +108,21 @@ Each of the different features of Supplemental Patches (separated into the diffe
 - *\*.properties.json*
 - Material Shaders
 	- Basic Materials
-		- Blocks (Opaque)
-		- Blocks (Translucent)
+		- [Blocks (Opaque)](Blocks-(Opaque).md)
+		- [Blocks (Translucent)](Blocks-(Translucent).md)
 		- Block Entities
-		- Items
-		- Entities
-	- Deferred Materials
-	- Particle Shaders
-	- Waving Objects
+		- [Items](Items.md)
+		- [Entities](Entities.md)
+	- [Deferred Materials](Deferred-Materials.md)
+	- [Particle Shaders](Particles.md)
+	- [Waving Objects](Waving-Objects.md)
 - Advanced Coloured Lighting (ACL)
-	- Colors
-	- Tints
+	- [Colors & Tints](Colors-&-Tints.md)
 - Atmospherics
 	- Fog
+	- [Custom Skyboxes](Custom-Skyboxes.md)
+- [Custom Textures](Textures.md)
+- [Defining Settings](Settings.md)
 - Shader Mixins
 
 
