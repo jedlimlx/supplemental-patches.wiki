@@ -3,23 +3,23 @@
 
 ## Material Shaders
 - Basic Materials
-    - [Blocks (Opaque)](Blocks-(Opaque).md)
-    - [Blocks (Translucent)](Blocks-(Translucent).md)
+    - [Blocks (Opaque)](Blocks-(Opaque))
+    - [Blocks (Translucent)](Blocks-(Translucent))
     - Block Entities
-    - [Items](Items.md)
-    - [Entities](Entities.md)
-- [Deferred Materials](Deferred-Materials.md)
-- [Particle Shaders](Particles.md)
-- [Waving Objects](Waving-Objects.md)
+    - [Items](Items)
+    - [Entities](Entities)
+- [Deferred Materials](Deferred-Materials)
+- [Particle Shaders](Particles)
+- [Waving Objects](Waving-Objects)
 
 ## Advanced Colored Lighting (ACL)
-- [Colors & Tints](Colors-&-Tints.md)
+- [Colors & Tints](Colors-&-Tints)
 
 ## Atmospherics
 - Fog
-- [Custom Skyboxes](Custom-Skyboxes.md)
+- [Custom Skyboxes](Custom-Skyboxes)
 
 ## Miscellaneous
-- [Custom Textures](Textures.md)
-- [Defining Settings](Settings.md)
+- [Custom Textures](Textures)
+- [Defining Settings](Settings)
 - Shader Mixins
