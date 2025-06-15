@@ -1,7 +1,7 @@
-## Supplemental Patches
+# Supplemental Patches
 - *\*.properties.json*
 
-### Material Shaders
+## Material Shaders
 - Basic Materials
     - [Blocks (Opaque)](Blocks-(Opaque).md)
     - [Blocks (Translucent)](Blocks-(Translucent).md)
@@ -12,14 +12,14 @@
 - [Particle Shaders](Particles.md)
 - [Waving Objects](Waving-Objects.md)
 
-### ACL
+## Advanced Colored Lighting (ACL)
 - [Colors & Tints](Colors-&-Tints.md)
 
-### Atmospherics
+## Atmospherics
 - Fog
 - [Custom Skyboxes](Custom-Skyboxes.md)
 
-### Miscellaneous
+## Miscellaneous
 - [Custom Textures](Textures.md)
 - [Defining Settings](Settings.md)
 - Shader Mixins
