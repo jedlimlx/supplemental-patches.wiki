@@ -1,5 +1,6 @@
 # Supplemental Patches
 - *\*.properties.json*
+- [Technical Changelog](Technical-Changelog)
 
 ## Material Shaders
 - Basic Materials

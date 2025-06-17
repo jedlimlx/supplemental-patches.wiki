@@ -1,3 +1,15 @@
+## 0.4.1-beta
+
+[[assets/versions/0.4.1-beta.png]]
+
+**Fixes**
+- Fix issue with emissivity for Booflo Adolescent and Booflo Baby shaders
+- Add missing Russian translations to Fabric version
+
+**Additions**
+- Add full Enderscape support for NeoForge
+- Add new setting `ENDERSCAPE_ATMOSPHERE` which enables the revamped Enderscape atmosphere even when Enderscape is not installed
+
 ## 0.4.0-beta
 
 [[assets/versions/0.4.0-beta.png]]
